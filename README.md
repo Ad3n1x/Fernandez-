@@ -2,6 +2,28 @@
 
 A premium-looking, one-page birthday surprise for Fernandez, designed for **Tuesday, December 8, 2026**. It includes a draggable CSS 3D gift, a live countdown, a scroll-led three-chapter story with a sticky animated cake, a canvas starfield, confetti bursts, and a “Make a wish” interaction.
 
+## Animation & messages
+
+Every stage of the page has its own message and its own motion (`motion.css` + `script.js`):
+
+- **Stage 00 — Loader:** panel-lift intro with rotating status messages (“Setting the scene… Polishing the stars…”).
+- **Stage 01 — Arrival (hero):** masked word-by-word title reveal, staggered section reveals, countdown digit ticks, magnetic buttons, mouse-parallax scene, orbiting light nodes, shooting stars, breathing aura/shadow, floating gift (with real 3D perspective).
+- **Stage 02–04 — The story:** each chapter announces itself in a floating **stage messenger**, the sticky stage swaps in its own **stage message**, the stage number rolls over, progress line shimmers, and headings cascade in per word.
+- **Stage 05 — The toast:** wish button with underline sweep, star spin, confetti + spark particles, and a running wish counter (“Wish №3…”).
+- **Stage 06 — Finale (footer):** closing message, rotating marks, arrow nudges.
+- **Extras:** glowing cursor follower, page scroll-progress bar, ambient aurora drift, infinite birthday marquee, click-the-cake easter egg (blow out the candle → “Wish granted”), gift-card staggered reveal, chapter hover states.
+
+All motion respects `prefers-reduced-motion`.
+
+## Responsive & touch
+
+The layout adapts from large desktops down to small phones (including landscape and notched devices):
+
+- `viewport-fit=cover` with `env(safe-area-inset-*)` padding for the stage messenger, wish toast, and page edges.
+- Gift **drag-to-rotate works with touch** (`touch-action: pan-y` keeps page scroll intact); tap opens/nudges.
+- Larger invisible tap targets for links and the wish button, `:active` press feedback, no double-tap zoom, no sticky `:hover` freezes.
+- The story stage collapses into a compact sticky bar on phones with its own message line; hero actions wrap on very narrow screens; the stage scales down in short landscape viewports.
+
 ## Run it locally
 
 This is a static, dependency-free site. From this directory, run:
