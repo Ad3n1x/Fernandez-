@@ -13,6 +13,15 @@ Every stage of the page has its own message and its own motion (`motion.css` + `
 - **Stage 06 — Finale (footer):** closing message, rotating marks, arrow nudges.
 - **Extras:** glowing cursor follower, page scroll-progress bar, ambient aurora drift, infinite birthday marquee, click-the-cake easter egg (blow out the candle → “Wish granted”), gift-card staggered reveal, chapter hover states.
 
+- **The surprise itself:** “Open your surprise” now triggers a dramatic sequence — full-scene light burst, spinning god-rays, screen impact shake, spring-loaded lid launch, gift pop, and a **triple-wave confetti storm** — then a **5-card birthday letter** cascades out of the box as a fanned deck:
+  1. **Happy Birthday, Fernandez!** (title card)
+  2. *To a dear friend* — the friendship note
+  3. *A prayer for the year ahead* — health, peace, success, happiness
+  4. *Remember this* — you deserve to be celebrated
+  5. *And finally* — “Happy Birthday, my dear friend!” with a *Read again* option
+
+  Each card has a counter (01/05) and a **Next card** control; unread cards fan behind the front card, read cards toss out of frame, and the deck reassembles when reopened.
+
 All motion respects `prefers-reduced-motion`.
 
 ## Responsive & touch
