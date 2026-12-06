@@ -215,7 +215,7 @@ html.js-enabled .scene.is-revealed::before,html.js-enabled .scene.is-revealed::a
 
 /* gift opening */
 .gift-cap{transition:transform .95s var(--ease-spring)}
-.scene.is-open .gift-cap{transform:translate(-50%,-58px) rotateX(-20deg) rotateZ(-9deg)}
+.scene.is-open .gift-cap{transform:translate(-50%,-74px) rotateX(-36deg) rotateZ(-13deg)}
 .scene.is-open .bow{animation:bow-wiggle 1.15s var(--ease-spring) .45s}
 .scene.is-open .gift-model{filter:drop-shadow(0 0 26px #e6c58d66) drop-shadow(0 0 60px #e6c58d2e)}
 .scene.is-open .gift-shadow{opacity:.55;transform:translateX(-50%) scale(1.14)}
@@ -229,6 +229,60 @@ html.js-enabled .scene.is-revealed::before,html.js-enabled .scene.is-revealed::a
 .scene.is-open .gift-message>*:nth-child(4){transition-delay:.55s}
 .scene.is-open .gift-message>*:nth-child(5){transition-delay:.7s}
 .scene.is-open .message-star{animation:star-spin 7s linear infinite .9s}
+
+/* ---------- dramatic open: flash, rays, impact, glow ---------- */
+.scene-flash{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 47%,#fffdf2f2 0%,#f3d9a5cc 30%,#e8b97a55 46%,transparent 66%)}
+.scene.is-open .scene-flash{animation:flash-burst .9s ease-out forwards}
+.scene-rays{position:absolute;top:48%;left:50%;width:150%;aspect-ratio:1;z-index:1;pointer-events:none;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0deg);background:repeating-conic-gradient(#f3d9a526 0deg 5deg,transparent 5deg 13deg);-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 62%);mask-image:radial-gradient(circle,#000 10%,transparent 62%)}
+.scene.is-open .scene-rays{animation:rays-burst1.5s var(--ease-out) forwards}
+.scene.is-open{animation:scene-impact .55s var(--ease-out)}
+.face{transition:border-color .5s,box-shadow .5s}
+.scene.is-open .face{border-color:#ffe6b4;box-shadow:inset0014px #f3d9a538}
+.scene.is-open .gift-float{animation:gift-bob6.5s ease-in-out infinite,gift-pop .75s var(--ease-spring)}
+
+/* ---------- birthday card deck (the surprise message) ---------- */
+.gift-cards{
+  position:absolute;z-index:6;top:11%;right:3%;width:min(240px,40%);height:min(300px,62%);
+  pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .4s ease .3s,visibility 0s linear .8s;
+}
+.scene.is-open .gift-cards{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease .35s,visibility 0s linear 0s}
+.gift-card{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:18px17px14px;border:1px solid #b99a7166;
+  background:linear-gradient(145deg,#f6e9d2,#dcc6a6);
+  color:#30242a;box-shadow:0 16px 44px #0008,0 0 30px #f3d9a514;
+  opacity:0;transform:translate(-70px,64px) rotate(-16deg) scale(.5);
+  transition:opacity .55s var(--ease-out),transform .75s var(--ease-out),filter .5s,box-shadow .5s;
+}
+.gift-card:nth-child(1){background:linear-gradient(145deg,#f9eedb,#e6d2ad)}
+.gift-card:nth-child(3){background:linear-gradient(145deg,#f7e6da,#e6c9b8)}
+.gift-card:nth-child(4){background:linear-gradient(145deg,#f1e8f0,#dcc9da)}
+.gift-card:nth-child(5){background:linear-gradient(145deg,#faefd2,#e0c695);border-color:#b99a71aa}
+.scene:not(.is-open) .gift-card{opacity:0;transform:translate(-70px,64px) rotate(-16deg) scale(.5)}
+.gift-card.is-front{opacity:1;z-index:5;transform:rotate(-1deg) scale(1);pointer-events:auto;filter:none}
+.gift-card.is-queued{opacity:1;z-index:3;pointer-events:none;filter:brightness(.965);transform:translate(calc(var(--d,1)*7px),calc(var(--d,1)*7px)) rotate(calc(var(--d,1)*2deg)) scale(calc(1 - var(--d,1)*.018))}
+.gift-card.is-dealt{opacity:0;z-index:1;pointer-events:none;transform:translate(150%,-14%) rotate(30deg) scale(.86)}
+.gift-cards.is-dealing .gift-card{transition-delay:calc(.05s + var(--i,0)*.14s)}
+.card-kicker{display:block;color:#816743;font-size:7px;font-weight:800;letter-spacing:.2em}
+.card-ornament{position:absolute;top:14px;right:16px;color:#ae8959;font-size:13px;animation:star-spin9s linear infinite}
+.card-title{margin:26px 0 10px;font:400 29px/1.02 var(--serif);letter-spacing:-.05em}
+.card-title em{color:#9a7148;font-style:italic}
+.card-copy{margin:18px 0 14px;color:#5c514d;font-size:10.5px;line-height:1.68}
+.card-final{font:italic 22px/1.3 var(--serif);color:#6d4c2f;letter-spacing:-.02em;margin-top:26px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #69503b40}
+.card-count{color:#9a8467;font-size:7px;font-weight:700;letter-spacing:.18em}
+.card-next{display:inline-flex;align-items:center;gap:7px;padding:7px10px;margin:0-8px;border:0;border-bottom:1px solid #69503b66;background:transparent;color:#5d4630;cursor:pointer;font:700 8px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;transition:color .3s,border-color .3s,transform .3s var(--ease-spring)}
+.card-next:hover{color:#8a6134;border-color:#8a6134}
+.card-next:active{transform:scale(.95)}
+.card-next b{font-size:13px;font-weight:400;transition:transform .35s var(--ease-spring)}
+.card-next:hover b{transform:translateX(4px)}
+.card-next:focus-visible{outline:2px solid #8a6134;outline-offset:2px}
+.gift-card.is-front > *:not(.card-ornament){animation:card-content-in .55s var(--ease-out) both}
+.gift-card.is-front > *:nth-child(2){animation-delay:.08s}
+.gift-card.is-front > *:nth-child(3){animation-delay:.16s}
+.gift-card.is-front > *:nth-child(4){animation-delay:.24s}
+.gift-cards.is-dealing .gift-card.is-front > *:not(.card-ornament){animation-delay:calc(.5s + var(--i,0)*.14s)}
 
 /* ---------- story ---------- */
 .section-topline i{display:inline-block;transition:transform .5s var(--ease-spring),color .4s}
@@ -455,6 +509,11 @@ html.js-enabled .stage-message.is-shown{opacity:1;transform:translateY(0)}
 @keyframes marquee-scroll{to{transform:translateX(-50%)}}
 @keyframes messenger-text-in{to{opacity:1;transform:translateY(0)}}
 @keyframes messenger-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes flash-burst{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+@keyframes rays-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3) rotate(65deg)}}
+@keyframes scene-impact{0%{transform:translate(0,0)}12%{transform:translate(-7px,4px) rotate(-.45deg)}28%{transform:translate(6px,-4px) rotate(.4deg)}44%{transform:translate(-4px,2px) rotate(-.2deg)}60%{transform:translate(3px,-2px)}76%{transform:translate(-2px,1px)}100%{transform:translate(0,0)}}
+@keyframes gift-pop{0%{transform:scale(1)}28%{transform:scale(1.13,.86)}52%{transform:scale(.95,1.07)}76%{transform:scale(1.03,.98)}100%{transform:scale(1)}}
+@keyframes card-content-in{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
 
 /* ============================================================
    touch & responsive hardening (phones, tablets, landscape)
@@ -495,6 +554,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   .loader-bar,.loader-row{width:190px}
   .stage-message{top:26px;left:15px;max-width:50%;font-size:7.5px;line-height:1.35}
   .messenger-text{font-size:14px}
+  .gift-cards{left:5%;right:5%;top:auto;bottom:4%;width:auto}
   .marquee-group span{padding:0 18px;font-size:8px;letter-spacing:.22em}
   .cursor-glow{display:none}
   .wish-toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}

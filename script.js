@@ -211,12 +211,53 @@
   const wishToast = document.getElementById('wishToast');
   let yaw = -29, pitch = -11, dragging = false, moved = false, lastX = 0, lastY = 0, startX = 0, startY = 0, toastTimer = 0;
   function renderGift() { giftModel.style.transform = `translate(-50%, -45%) scale(var(--gift-scale)) rotateX(${pitch}deg) rotateY(${yaw}deg)`; }
+  const giftCards = [...document.querySelectorAll('.gift-card')];
+  let activeCard = 0;
+  let dealTimer = 0;
+  function renderCards() {
+    giftCards.forEach((card, i) => {
+      card.classList.toggle('is-front', i === activeCard);
+      card.classList.toggle('is-queued', i > activeCard);
+      card.classList.toggle('is-dealt', i < activeCard);
+      card.style.setProperty('--d', String(Math.max(1, i - activeCard)));
+      if (i === activeCard) card.removeAttribute('inert');
+      else card.setAttribute('inert', '');
+    });
+  }
+  giftCards.forEach((card) => {
+    const next = card.querySelector('.card-next');
+    if (!next) return;
+    next.addEventListener('click', () => {
+      if (!scene.classList.contains('is-open')) return;
+      activeCard = activeCard < giftCards.length - 1 ? activeCard + 1 : 0;
+      renderCards();
+    });
+  });
+  renderCards();
   function setGiftOpen(open) {
     scene.classList.toggle('is-open', open);
     openGiftButton.setAttribute('aria-expanded', String(open));
     openGiftLabel.textContent = open ? 'Close the surprise' : 'Open your surprise';
     giftMessage.setAttribute('aria-hidden', String(!open));
-    if (open) burstAtElement(scene, 0.5, 0.46, 96);
+    if (open) {
+      activeCard = 0;
+      renderCards();
+      giftMessage.classList.add('is-dealing');
+      window.clearTimeout(dealTimer);
+      dealTimer = window.setTimeout(() => giftMessage.classList.remove('is-dealing'), 1800);
+      const rect = scene.getBoundingClientRect();
+      burstAtElement(scene, 0.5, 0.5, 150);
+      window.setTimeout(() => burstAtElement(scene, 0.5, 0.4, 85), 300);
+      window.setTimeout(() => {
+        burstAtPoint(rect.left + rect.width * 0.16, rect.top + rect.height * 0.14, 55);
+        burstAtPoint(rect.left + rect.width * 0.84, rect.top + rect.height * 0.14, 55);
+      }, 620);
+    } else {
+      window.clearTimeout(dealTimer);
+      giftMessage.classList.remove('is-dealing');
+      activeCard = 0;
+      renderCards();
+    }
   }
   openGiftButton.addEventListener('click', () => setGiftOpen(!scene.classList.contains('is-open')));
   scene.addEventListener('pointerdown', (event) => {
